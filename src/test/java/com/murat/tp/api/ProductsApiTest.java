@@ -1,23 +1,26 @@
 package com.murat.tp.api;
 
+import com.murat.tp.api.clients.ProductsClient;
+import com.murat.tp.api.models.ApiResponse;
+import com.murat.tp.api.models.Product;
 import com.murat.tp.base.BaseApiTest;
 import org.testng.annotations.Test;
 
-import static io.restassured.RestAssured.given;
-import static org.hamcrest.Matchers.empty;
-import static org.hamcrest.Matchers.equalTo;
-import static org.hamcrest.Matchers.not;
+import static org.assertj.core.api.Assertions.assertThat;
 
 public class ProductsApiTest extends BaseApiTest {
     @Test
-    public void productsListReturnsProducts() {
-        given()
-                .spec(requestSpec)
-                .when()
-                .get("/productsList")
-                .then()
-                .statusCode(200)
-                .body("responseCode", equalTo(200))
-                .body("products", not(empty()));
+    public void productsListReturnsTypedProducts() {
+        ApiResponse<Product> response = new ProductsClient(requestSpec).getProducts();
+
+        assertThat(response.getResponseCode()).isEqualTo(200);
+        assertThat(response.getProducts()).isNotEmpty();
+        assertThat(response.getProducts())
+                .allSatisfy(product -> {
+                    assertThat(product.getId()).isPositive();
+                    assertThat(product.getName()).isNotBlank();
+                    assertThat(product.getPrice()).isNotBlank();
+                    assertThat(product.getBrand()).isNotBlank();
+                });
     }
 }
