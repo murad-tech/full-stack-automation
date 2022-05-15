@@ -24,4 +24,38 @@ public class ProductsClient {
                 .extract()
                 .as(new TypeRef<ApiResponse<Product>>() {});
     }
+
+    public ApiResponse<Product> postProducts() {
+        return given()
+                .spec(requestSpec)
+                .when()
+                .post("/productsList")
+                .then()
+                .statusCode(200)
+                .extract()
+                .as(new TypeRef<ApiResponse<Product>>() {});
+    }
+
+    public ApiResponse<Product> searchProducts(String query) {
+        return given()
+                .spec(requestSpec)
+                .formParam("search_product", query)
+                .when()
+                .post("/searchProduct")
+                .then()
+                .statusCode(200)
+                .extract()
+                .as(new TypeRef<ApiResponse<Product>>() {});
+    }
+
+    public ApiResponse<Product> searchProductsWithoutParam() {
+        return given()
+                .spec(requestSpec)
+                .when()
+                .post("/searchProduct")
+                .then()
+                .statusCode(200)
+                .extract()
+                .as(new TypeRef<ApiResponse<Product>>() {});
+    }
 }

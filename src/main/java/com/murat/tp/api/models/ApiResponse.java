@@ -9,6 +9,7 @@ import java.util.List;
 @NoArgsConstructor
 public class ApiResponse<T> {
     private int responseCode;
+    private String message;
     private List<T> products;
     private List<T> brands;
 }

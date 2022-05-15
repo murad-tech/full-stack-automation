@@ -1,0 +1,32 @@
+package com.murat.tp.api;
+
+import com.murat.tp.api.clients.BrandsClient;
+import com.murat.tp.api.models.ApiResponse;
+import com.murat.tp.api.models.Brand;
+import com.murat.tp.base.BaseApiTest;
+import org.testng.annotations.Test;
+
+import static org.assertj.core.api.Assertions.assertThat;
+
+public class BrandsApiTest extends BaseApiTest {
+    @Test
+    public void brandsListReturnsTypedBrands() {
+        ApiResponse<Brand> response = new BrandsClient(requestSpec).getBrands();
+
+        assertThat(response.getResponseCode()).isEqualTo(200);
+        assertThat(response.getBrands()).isNotEmpty();
+        assertThat(response.getBrands())
+                .allSatisfy(brand -> {
+                    assertThat(brand.getId()).isPositive();
+                    assertThat(brand.getBrand()).isNotBlank();
+                });
+    }
+
+    @Test
+    public void putToBrandsListReturns405() {
+        ApiResponse<Brand> response = new BrandsClient(requestSpec).putBrands();
+
+        assertThat(response.getResponseCode()).isEqualTo(405);
+        assertThat(response.getMessage()).contains("not supported");
+    }
+}
