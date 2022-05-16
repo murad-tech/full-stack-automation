@@ -5,34 +5,18 @@ import com.murat.tp.api.models.Brand;
 import io.restassured.common.mapper.TypeRef;
 import io.restassured.specification.RequestSpecification;
 
-import static io.restassured.RestAssured.given;
-
-public class BrandsClient {
-    private final RequestSpecification requestSpec;
+public class BrandsClient extends RestClient {
+    private static final TypeRef<ApiResponse<Brand>> BRAND_RESPONSE = new TypeRef<>() {};
 
     public BrandsClient(RequestSpecification requestSpec) {
-        this.requestSpec = requestSpec;
+        super(requestSpec);
     }
 
     public ApiResponse<Brand> getBrands() {
-        return given()
-                .spec(requestSpec)
-                .when()
-                .get("/brandsList")
-                .then()
-                .statusCode(200)
-                .extract()
-                .as(new TypeRef<ApiResponse<Brand>>() {});
+        return get("/brandsList").as(BRAND_RESPONSE);
     }
 
     public ApiResponse<Brand> putBrands() {
-        return given()
-                .spec(requestSpec)
-                .when()
-                .put("/brandsList")
-                .then()
-                .statusCode(200)
-                .extract()
-                .as(new TypeRef<ApiResponse<Brand>>() {});
+        return put("/brandsList").as(BRAND_RESPONSE);
     }
 }
