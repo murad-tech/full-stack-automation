@@ -10,8 +10,16 @@ import java.util.Map;
 public class ProductsClient extends RestClient {
     private static final TypeRef<ApiResponse<Product>> PRODUCT_RESPONSE = new TypeRef<>() {};
 
+    public ProductsClient() {
+        super();
+    }
+
     public ProductsClient(RequestSpecification requestSpec) {
         super(requestSpec);
+    }
+
+    public String getProductsResponse() {
+        return get("/productsList").asString();
     }
 
     public ApiResponse<Product> getProducts() {

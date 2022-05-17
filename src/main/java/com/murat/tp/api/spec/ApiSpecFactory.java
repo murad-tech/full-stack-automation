@@ -7,11 +7,14 @@ import io.restassured.parsing.Parser;
 import io.restassured.specification.RequestSpecification;
 
 public final class ApiSpecFactory {
+    static {
+        RestAssured.registerParser("text/html", Parser.JSON);
+    }
+
     private ApiSpecFactory() {
     }
 
     public static RequestSpecification create() {
-        RestAssured.registerParser("text/html", Parser.JSON);
         return new RequestSpecBuilder()
                 .setBaseUri(AutomationConfig.create().apiUrl())
                 .build();

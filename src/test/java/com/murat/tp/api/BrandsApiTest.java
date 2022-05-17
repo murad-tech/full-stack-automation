@@ -10,6 +10,13 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 public class BrandsApiTest extends BaseApiTest {
     @Test
+    public void brandsListMatchesJsonSchema() {
+        String res = new BrandsClient(requestSpec).getBrandsResponse();
+
+        verifySchema(res, "schemas/brands-schema.json");
+    }
+
+    @Test
     public void brandsListReturnsTypedBrands() {
         ApiResponse<Brand> response = new BrandsClient(requestSpec).getBrands();
 

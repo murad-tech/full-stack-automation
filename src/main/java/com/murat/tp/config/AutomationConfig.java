@@ -3,7 +3,7 @@ package com.murat.tp.config;
 import org.aeonbits.owner.Config;
 import org.aeonbits.owner.ConfigFactory;
 
-@Config.Sources({"system:properties", "classpath:config.properties"})
+@Config.Sources({"system:properties", "system:env", "classpath:config.properties"})
 @Config.LoadPolicy(Config.LoadType.MERGE)
 public interface AutomationConfig extends Config {
     @Key("base.url")

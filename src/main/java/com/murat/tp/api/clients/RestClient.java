@@ -1,5 +1,6 @@
 package com.murat.tp.api.clients;
 
+import com.murat.tp.api.spec.ApiSpecFactory;
 import io.restassured.response.Response;
 import io.restassured.specification.RequestSpecification;
 
@@ -9,6 +10,10 @@ import static io.restassured.RestAssured.given;
 
 public abstract class RestClient {
     protected final RequestSpecification requestSpec;
+
+    protected RestClient() {
+        this(ApiSpecFactory.create());
+    }
 
     protected RestClient(RequestSpecification requestSpec) {
         this.requestSpec = requestSpec;

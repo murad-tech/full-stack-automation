@@ -8,8 +8,16 @@ import io.restassured.specification.RequestSpecification;
 public class BrandsClient extends RestClient {
     private static final TypeRef<ApiResponse<Brand>> BRAND_RESPONSE = new TypeRef<>() {};
 
+    public BrandsClient() {
+        super();
+    }
+
     public BrandsClient(RequestSpecification requestSpec) {
         super(requestSpec);
+    }
+
+    public String getBrandsResponse() {
+        return get("/brandsList").asString();
     }
 
     public ApiResponse<Brand> getBrands() {
