@@ -1,6 +1,5 @@
 package com.murat.tp.api;
 
-import com.murat.tp.api.clients.AccountClient;
 import com.murat.tp.api.models.ApiResponse;
 import com.murat.tp.api.models.User;
 import com.murat.tp.base.BaseApiTest;
@@ -14,13 +13,11 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 @Feature("Account API")
 public class AccountApiTest extends BaseApiTest {
-    private AccountClient accountClient;
     private User user;
     private boolean needsCleanup;
 
     @BeforeMethod
     public void setUpUser() {
-        accountClient = new AccountClient(requestSpec);
         user = UserFactory.randomUser();
         needsCleanup = false;
     }

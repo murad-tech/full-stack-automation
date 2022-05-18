@@ -3,11 +3,13 @@ package com.murat.tp.api.clients;
 import com.murat.tp.api.spec.ApiSpecFactory;
 import io.restassured.response.Response;
 import io.restassured.specification.RequestSpecification;
+import lombok.extern.slf4j.Slf4j;
 
 import java.util.Map;
 
 import static io.restassured.RestAssured.given;
 
+@Slf4j
 public abstract class RestClient {
     protected final RequestSpecification requestSpec;
 
@@ -20,7 +22,8 @@ public abstract class RestClient {
     }
 
     protected Response get(String path) {
-        return given()
+        log.info("GET {}", path);
+        Response response = given()
                 .spec(requestSpec)
                 .when()
                 .get(path)
@@ -28,10 +31,14 @@ public abstract class RestClient {
                 .statusCode(200)
                 .extract()
                 .response();
+        logResponse("GET", path, response);
+        return response;
     }
 
     protected Response get(String path, Map<String, ?> queryParams) {
-        return given()
+        log.info("GET {} with query params {}", path, queryParams.keySet());
+        log.debug("GET {} queryParams={}", path, queryParams);
+        Response response = given()
                 .spec(requestSpec)
                 .queryParams(queryParams)
                 .when()
@@ -40,10 +47,13 @@ public abstract class RestClient {
                 .statusCode(200)
                 .extract()
                 .response();
+        logResponse("GET", path, response);
+        return response;
     }
 
     protected Response post(String path) {
-        return given()
+        log.info("POST {}", path);
+        Response response = given()
                 .spec(requestSpec)
                 .when()
                 .post(path)
@@ -51,10 +61,14 @@ public abstract class RestClient {
                 .statusCode(200)
                 .extract()
                 .response();
+        logResponse("POST", path, response);
+        return response;
     }
 
     protected Response post(String path, Map<String, ?> formParams) {
-        return given()
+        log.info("POST {} with form params {}", path, formParams.keySet());
+        log.debug("POST {} formParams={}", path, formParams);
+        Response response = given()
                 .spec(requestSpec)
                 .formParams(formParams)
                 .when()
@@ -63,10 +77,13 @@ public abstract class RestClient {
                 .statusCode(200)
                 .extract()
                 .response();
+        logResponse("POST", path, response);
+        return response;
     }
 
     protected Response put(String path) {
-        return given()
+        log.info("PUT {}", path);
+        Response response = given()
                 .spec(requestSpec)
                 .when()
                 .put(path)
@@ -74,10 +91,14 @@ public abstract class RestClient {
                 .statusCode(200)
                 .extract()
                 .response();
+        logResponse("PUT", path, response);
+        return response;
     }
 
     protected Response put(String path, Map<String, ?> formParams) {
-        return given()
+        log.info("PUT {} with form params {}", path, formParams.keySet());
+        log.debug("PUT {} formParams={}", path, formParams);
+        Response response = given()
                 .spec(requestSpec)
                 .formParams(formParams)
                 .when()
@@ -86,10 +107,14 @@ public abstract class RestClient {
                 .statusCode(200)
                 .extract()
                 .response();
+        logResponse("PUT", path, response);
+        return response;
     }
 
     protected Response delete(String path, Map<String, ?> formParams) {
-        return given()
+        log.info("DELETE {} with form params {}", path, formParams.keySet());
+        log.debug("DELETE {} formParams={}", path, formParams);
+        Response response = given()
                 .spec(requestSpec)
                 .formParams(formParams)
                 .when()
@@ -98,5 +123,12 @@ public abstract class RestClient {
                 .statusCode(200)
                 .extract()
                 .response();
+        logResponse("DELETE", path, response);
+        return response;
+    }
+
+    private void logResponse(String method, String path, Response response) {
+        log.info("{} {} -> HTTP {} ({} ms)", method, path, response.statusCode(), response.time());
+        log.debug("{} {} response body: {}", method, path, response.asString());
     }
 }

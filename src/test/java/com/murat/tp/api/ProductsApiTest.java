@@ -1,6 +1,5 @@
 package com.murat.tp.api;
 
-import com.murat.tp.api.clients.ProductsClient;
 import com.murat.tp.api.models.ApiResponse;
 import com.murat.tp.api.models.Product;
 import com.murat.tp.base.BaseApiTest;
@@ -13,14 +12,14 @@ import static org.assertj.core.api.Assertions.assertThat;
 public class ProductsApiTest extends BaseApiTest {
     @Test
     public void productsListMatchesJsonSchema() {
-        String res = new ProductsClient(requestSpec).getProductsResponse();
+        String res = productsClient.getProductsResponse();
 
         verifySchema(res, "schemas/products-schema.json");
     }
 
     @Test
     public void productsListReturnsTypedProducts() {
-        ApiResponse<Product> response = new ProductsClient(requestSpec).getProducts();
+        ApiResponse<Product> response = productsClient.getProducts();
 
         assertThat(response.getResponseCode()).isEqualTo(200);
         assertThat(response.getProducts()).isNotEmpty();
@@ -35,7 +34,7 @@ public class ProductsApiTest extends BaseApiTest {
 
     @Test
     public void postToProductsListReturns405() {
-        ApiResponse<Product> response = new ProductsClient(requestSpec).postProducts();
+        ApiResponse<Product> response = productsClient.postProducts();
 
         assertThat(response.getResponseCode()).isEqualTo(405);
         assertThat(response.getMessage()).contains("not supported");
@@ -43,7 +42,7 @@ public class ProductsApiTest extends BaseApiTest {
 
     @Test
     public void searchProductReturnsMatchingProducts() {
-        ApiResponse<Product> response = new ProductsClient(requestSpec).searchProducts("top");
+        ApiResponse<Product> response = productsClient.searchProducts("top");
 
         assertThat(response.getResponseCode()).isEqualTo(200);
         assertThat(response.getProducts()).isNotEmpty();
@@ -56,7 +55,7 @@ public class ProductsApiTest extends BaseApiTest {
 
     @Test
     public void searchProductWithoutParamReturns400() {
-        ApiResponse<Product> response = new ProductsClient(requestSpec).searchProductsWithoutParam();
+        ApiResponse<Product> response = productsClient.searchProductsWithoutParam();
 
         assertThat(response.getResponseCode()).isEqualTo(400);
         assertThat(response.getMessage()).contains("search_product");

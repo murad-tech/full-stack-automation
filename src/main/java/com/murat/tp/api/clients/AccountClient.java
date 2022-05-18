@@ -26,7 +26,7 @@ public class AccountClient extends RestClient {
 
     @Step("Verify login for {email}")
     public ApiResponse<User> verifyLogin(String email, String password) {
-        return post("/verifyLogin", Map.of("emil", email, "password", password)).as(USER_RESPONSE);
+        return post("/verifyLogin", Map.of("email", email, "password", password)).as(USER_RESPONSE);
     }
 
     @Step("Get user details for {email}")
