@@ -5,12 +5,14 @@ import com.murat.tp.api.models.ApiResponse;
 import com.murat.tp.api.models.User;
 import com.murat.tp.base.BaseApiTest;
 import com.murat.tp.data.UserFactory;
+import io.qameta.allure.Feature;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+@Feature("Account API")
 public class AccountApiTest extends BaseApiTest {
     private AccountClient accountClient;
     private User user;

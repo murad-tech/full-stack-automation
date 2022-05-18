@@ -4,10 +4,12 @@ import com.murat.tp.api.clients.ProductsClient;
 import com.murat.tp.api.models.ApiResponse;
 import com.murat.tp.api.models.Product;
 import com.murat.tp.base.BaseApiTest;
+import io.qameta.allure.Feature;
 import org.testng.annotations.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+@Feature("Products API")
 public class ProductsApiTest extends BaseApiTest {
     @Test
     public void productsListMatchesJsonSchema() {
