@@ -12,4 +12,5 @@ public class ApiResponse<T> {
     private String message;
     private List<T> products;
     private List<T> brands;
+    private T user;
 }
