@@ -1,0 +1,11 @@
+services:
+  selenium:
+    image: seleniarm/standalone-chromium:4.1.4-20220429
+    container_name: tp-selenium-chromium
+    shm_size: 2g
+    ports:
+      - "4444:4444"
+      - "7900:7900"
+    environment:
+      - SE_NODE_MAX_SESSIONS=4
+      - SE_NODE_OVERRIDE_MAX_SESSIONS=true

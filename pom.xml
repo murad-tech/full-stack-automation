@@ -29,6 +29,7 @@
         <allure-maven.version>2.11.2</allure-maven.version>
         <aspectj.version>1.9.9.1</aspectj.version>
         <surefire.version>3.0.0-M6</surefire.version>
+        <selenium.version>4.1.4</selenium.version>
     </properties>
 
     <dependencies>
@@ -74,6 +75,12 @@
             <artifactId>json-schema-validator</artifactId>
             <version>${rest-assured.version}</version>
             <scope>test</scope>
+            <exclusions>
+                <exclusion>
+                    <groupId>com.google.guava</groupId>
+                    <artifactId>guava</artifactId>
+                </exclusion>
+            </exclusions>
         </dependency>
         <dependency>
             <groupId>com.fasterxml.jackson.core</groupId>
@@ -100,6 +107,11 @@
             <groupId>io.qameta.allure</groupId>
             <artifactId>allure-rest-assured</artifactId>
             <version>${allure.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.seleniumhq.selenium</groupId>
+            <artifactId>selenium-java</artifactId>
+            <version>${selenium.version}</version>
         </dependency>
     </dependencies>
 
