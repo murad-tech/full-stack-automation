@@ -1,6 +1,8 @@
 package com.murat.tp.ui.components;
 
 import com.murat.tp.ui.pages.BasePage;
+import com.murat.tp.ui.pages.HomePage;
+import com.murat.tp.ui.pages.LoginPage;
 import io.qameta.allure.Step;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -61,8 +63,9 @@ public class Header extends BasePage {
     }
 
     @Step("Click Home in header")
-    public void clickHome() {
+    public HomePage clickHome() {
         click(homeLink);
+        return new HomePage(driver);
     }
 
     @Step("Click Products in header")
@@ -76,12 +79,14 @@ public class Header extends BasePage {
     }
 
     @Step("Click Signup / Login in header")
-    public void clickSignupLogin() {
+    public LoginPage clickSignupLogin() {
         click(loginLink);
+        return new LoginPage(driver);
     }
 
     @Step("Click Logout in header")
-    public void clickLogout() {
+    public LoginPage clickLogout() {
         click(logoutLink);
+        return new LoginPage(driver);
     }
 }
