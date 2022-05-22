@@ -3,6 +3,7 @@ package com.murat.tp.ui.components;
 import com.murat.tp.ui.pages.BasePage;
 import com.murat.tp.ui.pages.HomePage;
 import com.murat.tp.ui.pages.LoginPage;
+import com.murat.tp.ui.pages.ProductsPage;
 import io.qameta.allure.Step;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -69,8 +70,9 @@ public class Header extends BasePage {
     }
 
     @Step("Click Products in header")
-    public void clickProducts() {
+    public ProductsPage clickProducts() {
         click(productsLink);
+        return new ProductsPage(driver);
     }
 
     @Step("Click Cart in header")
