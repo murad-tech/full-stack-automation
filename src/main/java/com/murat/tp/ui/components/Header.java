@@ -1,6 +1,7 @@
 package com.murat.tp.ui.components;
 
 import com.murat.tp.ui.pages.BasePage;
+import com.murat.tp.ui.pages.CartPage;
 import com.murat.tp.ui.pages.HomePage;
 import com.murat.tp.ui.pages.LoginPage;
 import com.murat.tp.ui.pages.ProductsPage;
@@ -76,8 +77,9 @@ public class Header extends BasePage {
     }
 
     @Step("Click Cart in header")
-    public void clickCart() {
+    public CartPage clickCart() {
         click(cartLink);
+        return new CartPage(driver);
     }
 
     @Step("Click Signup / Login in header")

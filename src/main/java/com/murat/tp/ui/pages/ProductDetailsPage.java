@@ -28,6 +28,15 @@ public class ProductDetailsPage extends BasePage {
     @FindBy(xpath = "//div[@class='product-information']/p[b[contains(., 'Brand:')]]")
     private WebElement brandText;
 
+    @FindBy(id = "quantity")
+    private WebElement quantityInput;
+
+    @FindBy(css = ".product-information button.cart")
+    private WebElement addToCartButton;
+
+    @FindBy(css = "#cartModal a[href='/view_cart']")
+    private WebElement viewCartModalLink;
+
     private final Header header;
 
     public ProductDetailsPage(WebDriver driver) {
@@ -64,5 +73,23 @@ public class ProductDetailsPage extends BasePage {
         return isDisplayed(availabilityText)
                 && isDisplayed(conditionText)
                 && isDisplayed(brandText);
+    }
+
+    @Step("Set product quantity to {quantity}")
+    public ProductDetailsPage setQuantity(int quantity) {
+        type(quantityInput, String.valueOf(quantity));
+        return this;
+    }
+
+    @Step("Add product to cart")
+    public ProductDetailsPage addToCart() {
+        click(addToCartButton);
+        return this;
+    }
+
+    @Step("Open cart from confirmation modal")
+    public CartPage viewCartFromModal() {
+        click(viewCartModalLink);
+        return new CartPage(driver);
     }
 }
