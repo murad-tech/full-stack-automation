@@ -24,6 +24,9 @@ public class CartPage extends BasePage {
     @FindBy(id = "empty_cart")
     private WebElement emptyCartBanner;
 
+    @FindBy(css = "a.check_out")
+    private WebElement proceedToCheckoutButton;
+
     private final Header header;
 
     public CartPage(WebDriver driver) {
@@ -63,5 +66,11 @@ public class CartPage extends BasePage {
     @Step("Verify cart is empty")
     public boolean isCartEmpty() {
         return isDisplayed(emptyCartBanner);
+    }
+
+    @Step("Proceed to checkout from cart")
+    public CheckoutPage proceedToCheckout() {
+        click(proceedToCheckoutButton);
+        return new CheckoutPage(driver);
     }
 }
