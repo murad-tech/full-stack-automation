@@ -9,6 +9,7 @@ import org.openqa.selenium.remote.RemoteWebDriver;
 import java.net.MalformedURLException;
 import java.net.URL;
 import java.time.Duration;
+import java.util.function.BiFunction;
 
 @Slf4j
 public final class DriverFactory {
@@ -20,9 +21,16 @@ public final class DriverFactory {
     }
 
     public static WebDriver createDriver(AutomationConfig config) {
+        return createDriver(config, RemoteWebDriver::new);
+    }
+
+    public static WebDriver createDriver(
+            AutomationConfig config,
+            BiFunction<URL, Capabilities, WebDriver> remoteDriverCreator
+    ) {
         log.info("Starting remote {} session at {}", config.browser(), config.remoteUrl());
         Capabilities options = BrowserOptions.forBrowser(config.browser());
-        WebDriver driver = new RemoteWebDriver(toUrl(config.remoteUrl()), options);
+        WebDriver driver = remoteDriverCreator.apply(toUrl(config.remoteUrl()), options);
         driver.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(config.pageLoadTimeoutSeconds()));
         if (config.implicitTimeoutSeconds() > 0) {
             driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(config.implicitTimeoutSeconds()));
